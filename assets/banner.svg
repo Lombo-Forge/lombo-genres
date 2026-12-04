@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="LomboGenres">
+  <defs>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff6a1a"/><stop offset="1" stop-color="#e23d0f"/></linearGradient>
+    <linearGradient id="emberV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ff6a1a"/><stop offset="1" stop-color="#e23d0f"/></linearGradient>
+    <radialGradient id="glow" cx=".18" cy=".5" r=".6"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".28"/><stop offset="1" stop-color="#0d0a08" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="300" fill="#0d0a08"/>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+  <rect x="14" y="14" width="1172" height="272" rx="6" fill="none" stroke="#443528"/>
+  <rect x="22" y="22" width="1156" height="256" rx="4" fill="none" stroke="#2c231a"/>
+  <g transform="translate(150 150)">
+    <circle r="80" fill="#1a140f" stroke="url(#ember)" stroke-width="4"/>
+    <circle r="68" fill="none" stroke="#443528"/>
+    <!-- the Lombo L -->
+    <path d="M-48 -48 H-14 V-42 H-22 V22 H40 V40 H-48 V34 H-40 V-42 H-48 Z" fill="url(#emberV)"/>
+    <!-- LomboGenres's mark: three stacked genre tags with labels, in the L's open corner -->
+    <g>
+      <path d="M-10 -32 L-1 -39 H36 V-25 H-1 Z" fill="url(#emberV)"/>
+      <circle cx="-2" cy="-32" r="2.2" fill="#1a140f"/>
+      <rect x="5" y="-33.5" width="24" height="3" rx="1.5" fill="#1a140f"/>
+      <path d="M-6 -12 L3 -19 H40 V-5 H3 Z" fill="url(#emberV)"/>
+      <circle cx="2" cy="-12" r="2.2" fill="#1a140f"/>
+      <rect x="9" y="-13.5" width="18" height="3" rx="1.5" fill="#1a140f"/>
+      <path d="M-2 8 L7 1 H44 V15 H7 Z" fill="url(#emberV)"/>
+      <circle cx="6" cy="8" r="2.2" fill="#1a140f"/>
+      <rect x="13" y="6.5" width="12" height="3" rx="1.5" fill="#1a140f"/>
+    </g>
+  </g>
+  <text x="270" y="118" fill="#b3a696" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="26" letter-spacing="10">LOMBO</text>
+  <text x="266" y="194" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="92"><tspan fill="url(#ember)">G</tspan><tspan fill="#f4ede3">E</tspan><tspan fill="url(#ember)">N</tspan><tspan fill="#f4ede3">R</tspan><tspan fill="url(#ember)">E</tspan><tspan fill="#f4ede3">S</tspan></text>
+  <text x="270" y="262" fill="#7d7264" font-family="Geist, system-ui, sans-serif" font-size="20">One collection per genre, so every Jellyfin app can browse by genre.</text>
+</svg>
