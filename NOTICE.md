@@ -11,3 +11,4 @@ works with.
 - Cinzel (type in the banner and social preview): SIL Open Font License 1.1.
 - The genre-collection rules were first written for a private home media server by the same author and are
   published here under the GPL-3.0.
+- Talks to Jellyfin over its HTTP API, as documented by that project. No Jellyfin code is included.
