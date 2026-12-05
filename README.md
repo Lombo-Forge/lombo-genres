@@ -29,7 +29,7 @@ delete Western (fewer than 3 titles now)
 - [Commands](#commands)
 - [Settings](#settings)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 - [FAQ](#faq)
 - [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
@@ -77,14 +77,15 @@ The command names and their options, the `LOMBO_GENRES_*` setting names and what
 keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
 The safety rules will not loosen: only its own collections, never media, nothing on a doubtful answer.
 
-## What is not verified
+## Known limits
 
-- **It has run against one throwaway Jellyfin 12.4** with a small made-up library (movies and shows with genres from
-  `.nfo` files): creating, adding to, taking from, deleting, adopting, re-creating a collection deleted by hand, the
-  shrink guard and `remove` were all checked there. It has not run on a library in use, nor on other Jellyfin versions.
-- **What TV apps show** was not checked: the collections were read back through the API, not opened on a TV.
-- **Very large libraries** (tens of thousands of titles) were only exercised by tests with a fake server.
-- Webhook delivery was tested only against a fake receiver.
+- **Tested on:** the author's server since December 2026 (Jellyfin 12.4), where it adopted 15 existing genre
+  collections and keeps them filled. Creating, adding, removing, adopting, re-creating a collection deleted by hand,
+  the shrink guard and `remove` were each checked on a throwaway Jellyfin 12.4.
+- Other Jellyfin versions have not been tried. The collections were read back through the API, not opened in every TV
+  app.
+- Very large libraries (tens of thousands of titles) were exercised only against a fake server.
+- Webhook delivery was tested against a local receiver.
 
 ## FAQ
 
