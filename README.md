@@ -28,7 +28,7 @@ delete Western (fewer than 3 titles now)
 - [Install in a minute](#install-in-a-minute)
 - [Commands](#commands)
 - [Settings](#settings)
-- [What stays the same in 0.x](#what-stays-the-same-in-0x)
+- [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
 - [Contributing and licence](#contributing-and-licence)
@@ -70,10 +70,11 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 | `LOMBO_GENRES_STATE_FILE` | `/data/state.json` | Which collections it made. Mount `/data`. |
 | `LOMBO_GENRES_WEBHOOK_URL` | empty | Optional: a short message when a round changed something. |
 
-## What stays the same in 0.x
+## What stays the same in 1.x
 
-Nothing is promised yet: settings and output may change before 1.0, and the release notes will say so. The safety
-rules will not loosen: only its own collections, never media, nothing on a doubtful answer.
+The command names and their options, the `LOMBO_GENRES_*` setting names and what they mean will not change in 1.x. New commands, settings and fields can be added, and a new setting has a default that
+keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
+The safety rules will not loosen: only its own collections, never media, nothing on a doubtful answer.
 
 ## What is not verified
 
