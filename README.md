@@ -31,6 +31,7 @@ delete Western (fewer than 3 titles now)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
+- [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
 
 ## Install in a minute
@@ -98,6 +99,16 @@ The safety rules will not loosen: only its own collections, never media, nothing
 per-genre list on purpose: zero setup.
 
 **How do I get rid of it?** Set `LOMBO_GENRES_MODE=remove` and run once: it deletes the collections it made.
+
+## Go further
+
+The quick start above is the whole app; nothing here is needed to use it. When you want more:
+
+- **Tune it:** every setting is in [Settings](#settings) and [.env.example](.env.example).
+- **Change what it does:** open this repository in a coding agent and ask for the change; its `adapt` skill
+  (`.claude/skills/adapt/`) keeps the safety checks in place. How the code is laid out: [docs/architecture.md](docs/architecture.md).
+- **Wire it into a whole server**, next to the other Lombo-Forge apps, the way the author's is:
+  [the map](https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md).
 
 ## Contributing and licence
 
