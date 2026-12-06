@@ -91,6 +91,7 @@ def test_client_without_users_or_without_an_id(fake):
 def test_delete_of_a_missing_collection_is_fine_other_errors_are_not(fake):
     jf = Jellyfin(fake.url, "good-key")
     jf.delete("nope")  # 404: already gone
+    assert jf.unlink("nope", "admin1") is False  # 400: already gone
     with pytest.raises(JellyfinError):
         Jellyfin(fake.url, "wrong").delete("nope")
     with pytest.raises(JellyfinError):

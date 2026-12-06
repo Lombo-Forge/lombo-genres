@@ -73,6 +73,19 @@ class Fake:
                     return self._reply(200, outer.users)
                 if path == "/Items":
                     return self._items(p)
+                if path.startswith("/Users/") and "/Items/" in path:
+                    c = outer.colls.get(path.rsplit("/", 1)[1])
+                    if c is None:
+                        return self._reply(400, {})
+                    return self._reply(
+                        200,
+                        {
+                            "Id": path.rsplit("/", 1)[1],
+                            "Name": c["name"],
+                            "ProviderIds": c.get("prov", {}),
+                            "LockData": c.get("lock", False),
+                        },
+                    )
                 return self._reply(404, {})
 
             def _page(self, items, p):
@@ -112,13 +125,17 @@ class Fake:
                 if path == "/Collections":
                     outer.n += 1
                     cid = f"c{outer.n}"
-                    outer.colls[cid] = {"name": p["name"], "ids": ids}
+                    outer.colls[cid] = {"name": p["name"], "ids": ids, "prov": {}, "lock": False}
                     if outer.die_after_create:
                         return self._reply(500, {})
                     return self._reply(200, {"Id": cid})
                 cid = path.split("/")[2]
                 if cid not in outer.colls:
                     return self._reply(400, {})
+                if path.startswith("/Items/"):
+                    item = json.loads(body)
+                    outer.colls[cid]["prov"], outer.colls[cid]["lock"] = item["ProviderIds"], item["LockData"]
+                    return self._reply(204)
                 outer.colls[cid]["ids"] |= ids
                 return self._reply(204)
 

@@ -75,3 +75,9 @@ def apply(jf: Jellyfin, actions: list[core.Action], state: dict[str, Any], save:
             jf.delete(a.collection_id)
             recorded.pop(a.genre, None)
             save()
+    # Jellyfin may have linked a recorded collection to a TMDb collection (an older version, or its refresh
+    # right after create); the TMDb Box Sets plugin would delete it. Only recorded collections are touched.
+    if recorded:
+        viewer = str(jf.viewer()["Id"])
+        for cid in list(recorded.values()):
+            jf.unlink(cid, viewer)

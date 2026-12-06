@@ -33,21 +33,31 @@ class Jellyfin:
         self.key = api_key
         self.timeout = timeout
 
-    def _call(self, method: str, path: str, params: dict[str, Any] | None = None, auth: bool = True) -> Any:
+    def _call(
+        self,
+        method: str,
+        path: str,
+        params: dict[str, Any] | None = None,
+        auth: bool = True,
+        body: dict[str, Any] | None = None,
+    ) -> Any:
         url = self.base + path + ("?" + urllib.parse.urlencode(params) if params else "")
         # S310 is silenced here and below: config.py only accepts http(s) URLs.
-        req = urllib.request.Request(url, method=method, data=b"" if method == "POST" else None)  # noqa: S310
+        data = json.dumps(body).encode() if body is not None else (b"" if method == "POST" else None)
+        req = urllib.request.Request(url, method=method, data=data)  # noqa: S310
+        if body is not None:
+            req.add_header("Content-Type", "application/json")
         if auth:
             req.add_header("Authorization", f'MediaBrowser Token="{self.key}"')
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310
-                body = resp.read()
+                raw = resp.read()
         except urllib.error.HTTPError as e:
             raise JellyfinError(f"{method} {path}: HTTP {e.code}", e.code) from e
         except (urllib.error.URLError, OSError) as e:
             raise JellyfinError(f"{method} {path}: {e}") from e
         try:
-            return json.loads(body) if body.strip() else None
+            return json.loads(raw) if raw.strip() else None
         except ValueError as e:
             raise JellyfinError(f"{method} {path}: not JSON") from e
 
@@ -134,3 +144,22 @@ class Jellyfin:
         except JellyfinError as e:
             if not gone(e):
                 raise
+
+    def unlink(self, coll_id: str, viewer: str) -> bool:
+        """Clear a collection's provider ids and lock its metadata. True if it changed, False if already so or gone.
+
+        Jellyfin's metadata refresh matches a collection named "Action" to an unrelated TMDb collection and
+        stores its id; the TMDb Box Sets plugin then deletes the collection as an orphan of that id.
+        """
+        try:
+            item = self._call("GET", f"/Users/{viewer}/Items/{coll_id}")
+            if not item or (not item.get("ProviderIds") and item.get("LockData")):
+                return False
+            item["ProviderIds"] = {}
+            item["LockData"] = True
+            self._call("POST", f"/Items/{coll_id}", body=item)
+        except JellyfinError as e:
+            if gone(e):
+                return False
+            raise
+        return True

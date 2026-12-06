@@ -26,6 +26,7 @@ what failed.
 | `waiting: N new collections ...` | More new genres than `LOMBO_GENRES_MAX_NEW`. | Nothing: they follow next round. |
 | Collections never appear | Mode is still `preview`. | `doctor` shows the mode. Set `LOMBO_GENRES_MODE=on`. |
 | Two collections with the same genre name | One was made by someone else after LomboGenres recorded its own. | Delete the one you do not want; LomboGenres only manages the one in its state file. |
+| A collection vanishes after a library scan and comes back next round | The TMDb Box Sets plugin deleted it as an orphan of a TMDb id Jellyfin stored on it. | Update to 1.0.4 or later: it clears that id and locks the collection every round. |
 | `another run is still working` | A second `run` started while one was going. | Let the first finish. |
 
 ## Reporting a bug
