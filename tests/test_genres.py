@@ -120,7 +120,7 @@ def test_big_genres_are_created_in_chunks(env, fake):
     fake.titles["Movie"] = movies({"Action": 130})
     run(env)
     assert len(fake.colls[recorded(env)["Action"]]["ids"]) == 130
-    assert all(len(p["ids"].split(",")) <= core.CHUNK for _, _, p in fake.writes)
+    assert all(len(p["ids"].split(",")) <= core.CHUNK for _, _, p in fake.writes if "ids" in p)
 
 
 def test_titles_are_read_in_pages(env, fake, monkeypatch):
@@ -332,3 +332,50 @@ def test_webhook_only_when_something_changed_live(env, fake, mode):
     else:
         assert len(sent) == 1
         assert "create Action (4 titles)" in json.loads(sent[0]["body"])["content"]
+
+
+def unlinks(fake):
+    return [w for w in fake.writes if w[0] == "POST" and w[1].startswith("/Items/")]
+
+
+def test_a_new_collection_is_unlinked_from_tmdb_and_locked(env, fake):
+    fake.titles["Movie"] = movies({"Action": 4})
+    run(env)
+    cid = recorded(env)["Action"]
+    assert fake.colls[cid]["prov"] == {}
+    assert fake.colls[cid]["lock"] is True
+    assert len(unlinks(fake)) == 1
+    run(env)  # clean and locked now: no second call
+    assert len(unlinks(fake)) == 1
+
+
+def test_a_recorded_collection_with_a_tmdb_id_is_unlinked(env, fake):
+    fake.titles["Movie"] = movies({"Action": 4})
+    run(env)
+    cid = recorded(env)["Action"]
+    fake.colls[cid]["prov"] = {"Tmdb": "1758100"}  # Jellyfin's refresh matched the name to a TMDb collection
+    run(env)
+    assert fake.colls[cid]["prov"] == {}
+    assert fake.colls[cid]["lock"] is True
+    assert fake.colls[cid]["ids"] == {"m1", "m2", "m3", "m4"}  # the posted item changed nothing else
+
+
+def test_an_unrecorded_collection_with_a_tmdb_id_is_not_touched(env, fake):
+    fake.titles["Movie"] = movies({"Action": 4, "Drama": 4})
+    run(env)
+    fake.colls["other"] = {"name": "Franchise", "ids": {"m1"}, "prov": {"Tmdb": "5"}, "lock": False}
+    run(env)
+    assert fake.colls["other"]["prov"] == {"Tmdb": "5"}
+    assert fake.colls["other"]["lock"] is False
+    assert not [w for w in fake.writes if "other" in w[1]]
+
+
+def test_preview_does_not_unlink(env, fake):
+    fake.titles["Movie"] = movies({"Action": 4})
+    run(env)
+    cid = recorded(env)["Action"]
+    fake.colls[cid]["prov"] = {"Tmdb": "1"}
+    fake.writes.clear()
+    run(env, mode="preview")
+    assert fake.writes == []
+    assert fake.colls[cid]["prov"] == {"Tmdb": "1"}

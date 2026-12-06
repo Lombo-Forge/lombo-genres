@@ -27,7 +27,10 @@ Every `LOMBO_GENRES_INTERVAL_SECONDS` (12 hours by default) it:
 3. works out which genres get a collection, and which titles belong in each;
 4. reads the collections it made, and the collections that exist, as an administrator account (Jellyfin lists a
    collection as empty without a user);
-5. creates, adopts, updates or deletes collections, or in `preview` only prints what it would do.
+5. creates, adopts, updates or deletes collections, or in `preview` only prints what it would do;
+6. for each collection it made, clears any TMDb id Jellyfin stored on it and locks its metadata. Jellyfin's refresh
+   can match a collection called *Action* to an unrelated TMDb collection, and the TMDb Box Sets plugin then deletes
+   it as an "orphaned box set" after the next library scan. With no id and locked metadata it is left alone.
 
 ## Which genres get a collection
 
